@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Score Counter</title>
+  <link rel="stylesheet" href="tugas9.css ">
+</head>
+<body>
+  <  <div class="card">
+    <div class="header">
+      <h2>Score Counter</h2>
+    </div>
+
+    <div class="display">
+      <div>
+        <h3>TEAM A</h3>
+        <h4 id="p1display">0</h4>
+      </div>
+      <div>
+        <h3>TEAM B</h3>
+        <h4 id="p2display">0</h4>
+      </div>
+    </div>
+
+    <div class="container-button">
+      <button onclick="addScore('p1')">+ P1</button>
+      <button onclick="addScore('p2')">+ P2</button>
+      <button onclick="reset()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    const player1Display = document.getElementById("p1display");
+    const player2Display = document.getElementById("p2display");
+    const maximalScore = 3;
+
+    function addScore(player) {
+      const display = player === 'p1' ? player1Display : player2Display;
+      const opponentDisplay = player === 'p1' ? player2Display : player1Display;
+
+      let currentScore = parseInt(display.textContent);
+
+      if (currentScore < maximalScore && !isGameOver()) {
+        currentScore += 1;
+        display.textContent = currentScore;
+
+        if (currentScore === maximalScore) {
+          display.style.color = "green";
+          opponentDisplay.style.color = "red";
+        }
+      }
+    }
+
+    function isGameOver() {
+      return (
+        parseInt(player1Display.textContent) === maximalScore ||
+        parseInt(player2Display.textContent) === maximalScore
+      );
+    }
+
+    function reset() {
+      player1Display.textContent = "0";
+      player2Display.textContent = "0";
+      player1Display.style.color = "black";
+      player2Display.style.color = "black";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1 id="judul">Judul</h1>
+
+  <button class="judul" onclick="updateJudul()">Update Judul</button>
+
+  <script>
+    function updateJudul() {
+      document.getElementsByClassName("judul")[0].innerText = "Judul Telah Diubah";
+
+      document.getElementById("judul").innerText = "Judul Baru";
+      
+      alert("judul telah di ubah")
+    }
+   
+  </script>
+
+  <p id="demo"></p>
+</body>
+</html>
